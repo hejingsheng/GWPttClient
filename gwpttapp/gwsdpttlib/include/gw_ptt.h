@@ -259,6 +259,14 @@ int gwPttQueryGroup1(char **response);
 
 int gwPttQueryGroupByPage(int pageSize, int pageNum, char **response);
 
+int gwPttQueryGroupMemberLocation(int gid, char **response);
+
+int gwPttQueryGroupVoice(char *data, char **response);
+
+int gwPttQueryGroupShareLocation(int gid, char **response);
+
+int gwPttSetGroupShareLocation(int gid, char share, char **response);
+
 int gwPttJoinGroup(int gid, int type);
 
 int gwPttGetLastGid(void);
