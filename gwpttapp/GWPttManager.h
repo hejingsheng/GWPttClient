@@ -36,18 +36,15 @@ struct Speaker
 {
 	QString name;
 	int uid;
-	int status;
 
 	Speaker() {
 		name = "";
 		uid = 0;
-		status = 1;
 	}
 
 	Speaker(const Speaker &spk) {
 		this->name = spk.name;
 		this->uid = spk.uid;
-		this->status = spk.status;
 	}
 };
 Q_DECLARE_METATYPE(Speaker)
@@ -205,6 +202,7 @@ public:
 	void rejectMeeting(uint32_t mid);
 	void logout();
 	void muteMic(bool mute);
+	bool canInterruptSpeak();
 	void pttEventReport(int event, const char *data, int len);
 	void msgEventReport(int event, const char *msg, int len);
 
@@ -260,6 +258,7 @@ private:
 	int currentGrpId;
 	int currentGrpPri;
 	int currentGrpType;
+	int speakerPriority;
 	int gps;
 	int gps_period;
 	int message;

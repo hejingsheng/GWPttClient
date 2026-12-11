@@ -213,6 +213,18 @@ void GWPttClient::muteMic(bool mute)
 	pttAudioDevice->muteRecorder(mute);
 }
 
+bool GWPttClient::canInterruptSpeak()
+{
+	if (currentGrpPri > speakerPriority)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
 void GWPttClient::pttEventReport(int event, const char *data, int len)
 {
 	cJSON *root = NULL;
@@ -313,9 +325,7 @@ void GWPttClient::pttEventReport(int event, const char *data, int len)
 	else if (event == GW_PTT_EVENT_SPEAK)
 	{
 		int speakerid = 0;
-		int speakerpri = 0;
 		char *speakernm = NULL;
-		int status = 0;
 		cJSON *item = NULL;
 
 		root = cJSON_Parse(data);
@@ -326,15 +336,11 @@ void GWPttClient::pttEventReport(int event, const char *data, int len)
 			item = cJSON_GetObjectItem(root, "priority");
 			if (item != NULL && item->type == cJSON_Number)
 			{
-				speakerpri = item->valueint;
-			}
-			if (speakerpri >= currentGrpPri)
-			{
-				status = 0;
+				speakerPriority = item->valueint;
 			}
 			else
 			{
-				status = 1;
+				speakerPriority = 255;
 			}
 			for (auto callback : callbackVec)
 			{
@@ -343,14 +349,13 @@ void GWPttClient::pttEventReport(int event, const char *data, int len)
 					std::shared_ptr<Speaker> speaker = std::make_shared<Speaker>();
 					speaker->name = speakernm;
 					speaker->uid = speakerid;
-					speaker->status = status;
 					callback->onPttClientEvent(PTT_CLIENT_EVENT_SPEAK, (void*)speaker.get());
 				}
 			}
 		}
 		else
 		{
-			status = 1;
+			speakerPriority = -1;
 			for (auto callback : callbackVec)
 			{
 				if (callback != nullptr)
