@@ -101,6 +101,10 @@ DLL_EXPORT int pttGroupListen(int *gids, int num, int type);
 
 DLL_EXPORT int pttGetManagerInfo(void);
 
+DLL_EXPORT int pttChannelGetOrCreate(int num, const char *name);
+
+DLL_EXPORT int pttChannelCopy(int code);
+
 DLL_EXPORT int pttUnbind(void);
 
 DLL_EXPORT int pttSpeakStartDmr(char type, int id, long long ms);
@@ -175,6 +179,13 @@ DLL_EXPORT int pttAcceptMeeting(int id);
 
 DLL_EXPORT int pttRejectMeeting(int id);
 
+DLL_EXPORT int pttQueryFriends(int pageSize, int pageNum);
+
+DLL_EXPORT int pttRequestFriend(int remoteid, int addOrDel);
+
+DLL_EXPORT int pttResponseFriend(const char *requestid, int acceptOrRej);
+
+DLL_EXPORT int pttQueryFriendRecords(int pageSize, int pageNum);
 #ifdef __cplusplus
 }
 #endif

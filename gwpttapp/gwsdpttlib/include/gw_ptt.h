@@ -174,6 +174,21 @@ enum {
     GW_MSG_STATUS_MANAGER_INFO = 20,
     GW_MSG_STATUS_LISTEN_GROUP = 21,
     GW_MSG_STATUS_QUERY_LISTEN_GROUP = 22,
+    GW_MSG_STATUS_CHANNEL_GET_OR_CREATE = 23,
+    GW_MSG_STATUS_CHANNEL_COPY = 24,
+
+    GW_MSG_STATUS_QUERY_GROUP_DETAIL = 100,
+    GW_MSG_STATUS_QUERY_GROUP_LOCATION = 101,
+    GW_MSG_STATUS_QUERY_GROUP_VOICE = 102,
+    GW_MSG_STATUS_QUERY_GROUP_LOC_SHARE = 103,
+    GW_MSG_STATUS_SET_GROUP_LOC_SHARE = 104,
+
+    GW_MSG_STATUS_QUERY_FRIENDS = 110,
+    GW_MSG_STATUS_ADD_FRIEND = 111,
+    GW_MSG_STATUS_DEL_FRIEND = 112,
+    GW_MSG_STATUS_ACCEPT_FRIEND = 113,
+    GW_MSG_STATUS_REJECT_FRIEND = 114,
+    GW_MSG_STATUS_QUERY_FRIEND_RECORDS = 115,
 };
 
 enum {
@@ -267,6 +282,14 @@ int gwPttQueryGroupShareLocation(int gid, char **response);
 
 int gwPttSetGroupShareLocation(int gid, char share, char **response);
 
+int gwPttQueryFriends(int pageSize, int pageNum, char **response);
+
+int gwPttRequestFriend(int remoteid, int addOrDel, char **response);
+
+int gwPttResponseFriend(const char *remoteid, int acceptOrRej, char **response);
+
+int gwPttQueryFriendRecords(int pageSize, int pageNum, char **response);
+
 int gwPttJoinGroup(int gid, int type);
 
 int gwPttGetLastGid(void);
@@ -304,6 +327,10 @@ int gwPttEnterGroupByToken(int token, int type, char **response);
 int gwPttListenGroup(int *gids, int num, int type, char **response);
 
 int gwPttGetListenGroup(char **response);
+
+int gwPttChannelGetOrCreate(int num, const char *name, char **response);
+
+int gwPttChannelCopy(int code, char **response);
 
 int gwPttGetManagerInfo(char **response);
 

@@ -368,6 +368,7 @@ void GWPttClient::pttEventReport(int event, const char *data, int len)
 		root = cJSON_Parse(data);
 		creater = cJSON_GetObjectItem(root, "creater")->valueint;
 		currentGrpId = cJSON_GetObjectItem(root, "gid")->valueint;
+		currentGrpPri = cJSON_GetObjectItem(root, "priority")->valueint;
 		item = cJSON_GetObjectItem(root, "name");
 		if (item != NULL)
 		{

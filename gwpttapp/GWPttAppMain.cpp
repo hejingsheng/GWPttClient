@@ -10,6 +10,7 @@ GWPttAppMain::GWPttAppMain(QWidget *parent)
 	isTempCall = false;
 	isSos = false;
 	isMeeting = false;
+	canSpeak = true;
 	setWindowFlags(windowFlags() & ~Qt::WindowMaximizeButtonHint);
 	ui.setupUi(this);
 }
@@ -526,10 +527,19 @@ void GWPttAppMain::onSpeakerInfo(const Speaker &speaker)
 	if (speaker.name != "")
 	{
 		ui.labelSpeaker->setText(speaker.name + QCoreApplication::translate("GWPttNoticeInfo", "speaking"));
+		if (speaker.status == 0)
+		{
+			canSpeak = false;
+		}
+		else
+		{
+			canSpeak = true;
+		}
 	}
 	else
 	{
 		ui.labelSpeaker->setText(QCoreApplication::translate("GWPttAppMainClass", "IDLE"));
+		canSpeak = true;
 	}
 }
 
@@ -674,11 +684,19 @@ void GWPttAppMain::onUserListDataReady(const QList<Member> &list)
 
 void GWPttAppMain::onPttPressed()
 {
+	if (!canSpeak)
+	{
+		return;
+	}
 	GWPttClient::getPtt()->pttSpeak(0);
 }
 
 void GWPttAppMain::onPttReleased()
 {
+	if (!canSpeak)
+	{
+		return;
+	}
 	GWPttClient::getPtt()->pttSpeak(1);
 }
 

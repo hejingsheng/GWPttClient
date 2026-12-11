@@ -81,4 +81,5 @@ private:
 	QList<Member> currentPageUserlist_;
 	bool isTempCall;
 	bool isMeeting;
+	bool canSpeak;
 };
